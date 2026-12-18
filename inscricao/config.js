@@ -10,9 +10,9 @@ var INSCRICAO = {
   // opções fixas da pergunta Realm (qualquer outro reino vai como "Outro")
   REINOS_FORM: ['Azralon', 'Nemesis', 'Stormrage', 'Area-52'],
   // ID da planilha de respostas: docs.google.com/spreadsheets/d/<SHEET_ID>/edit
-  SHEET_ID: '',
+  SHEET_ID: '1ktqPOePSHFYqD_iGULqdHsoDqtLelpuGFjSe9yMbQx8',
   // gid da aba de respostas (número depois de #gid= na URL da planilha)
-  SHEET_GID: '0',
+  SHEET_GID: '1508879388',
   // colunas da aba (A = carimbo de data/hora): B Nick, C Realm, D Role, E Classe/Spec, F Aprovado
   COL: { nome: 1, reino: 2, role: 3, classeSpec: 4, aprovado: 5 }
 };
