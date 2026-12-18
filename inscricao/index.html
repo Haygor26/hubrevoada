@@ -6,7 +6,7 @@
 <title>Revoada Bafônica — Inscrição Season Eclipse</title>
 <meta name="description" content="Inscreva seu personagem pro core da Revoada Bafônica na Season Eclipse (Worldcore).">
 <link rel="icon" type="image/png" sizes="32x32" href="https://haygor26.github.io/hubrevoada/favicon-32.png">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -48,7 +48,7 @@
   <div class="actions"><a class="btn ghost" href="../inscritos/">👥 Ver inscritos</a></div>
 </div>
 
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script>
 (function () {
   var form = document.getElementById('form');
@@ -59,7 +59,7 @@
   var escolha = { classe: null, spec: null };
 
   var reinoSel = document.getElementById('reino'), reinoOutro = document.getElementById('reinoOutro');
-  reinoSel.innerHTML = INSCRICAO.REINOS_FORM.map(function (r) { return '<option>' + r + '</option>'; }).join('') + '<option value="__outro">Outro…</option>';
+  reinoSel.innerHTML = (INSCRICAO.REINOS_FORM || ['Azralon', 'Nemesis', 'Stormrage', 'Area-52']).map(function (r) { return '<option>' + r + '</option>'; }).join('') + '<option value="__outro">Outro…</option>';
   reinoSel.addEventListener('change', function () {
     reinoOutro.hidden = reinoSel.value !== '__outro';
     if (!reinoOutro.hidden) reinoOutro.focus();
