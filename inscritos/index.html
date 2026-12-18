@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revoada Bafônica — Inscritos Season Eclipse</title>
+<meta name="description" content="Quem já confirmou presença no core da Revoada Bafônica pra Season Eclipse (Worldcore).">
+<link rel="icon" type="image/png" sizes="32x32" href="https://haygor26.github.io/hubrevoada/favicon-32.png">
+<link rel="stylesheet" href="../inscricao/estilo.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../#roster">← Voltar pro hub</a>
+  <div class="mini-eclipse" aria-hidden="true"></div>
+  <h1>Inscritos · <span>Eclipse</span></h1>
+  <p class="lead">Quem já está confirmado pro core do Worldcore. Inscrições novas aparecem aqui depois que o GM aprovar.</p>
+
+  <div class="ok-banner" id="okBanner" hidden></div>
+  <div class="summary" id="summary"></div>
+  <div id="out"><p class="lead">Carregando inscritos…</p></div>
+
+  <div class="actions"><a class="btn ghost" href="../inscricao/">📝 Quero participar</a></div>
+</div>
+
+<script src="../inscricao/config.js"></script>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+
+  var enviado = new URLSearchParams(location.search).get('enviado');
+  if (enviado) {
+    var ok = document.getElementById('okBanner');
+    ok.innerHTML = '<b>Inscrição enviada!</b> ' + esc(enviado) + ' vai aparecer aqui assim que o GM aprovar.';
+    ok.hidden = false;
+  }
+
+  if (!INSCRICAO.listReady()) {
+    out.innerHTML = '<div class="wip"><b>Lista ainda não conectada.</b> O GM precisa ligar a planilha de inscrições.</div>';
+    return;
+  }
+
+  function cell(row, i) { var c = row.c && row.c[i]; return c ? (c.v != null ? c.v : c.f) : null; }
+  function aprovado(v) { return v === true || /^(true|sim|s|x|ok|aprovado)$/i.test(String(v || '').trim()); }
+
+  var url = 'https://docs.google.com/spreadsheets/d/' + INSCRICAO.SHEET_ID + '/gviz/tq?tqx=out:json&gid=' + INSCRICAO.SHEET_GID + '&_=' + Date.now();
+  fetch(url).then(function (r) { return r.text(); }).then(function (txt) {
+    var json = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    var rows = (json.table && json.table.rows) || [];
+    var C = INSCRICAO.COL, porChar = {}, pendentes = 0;
+    rows.forEach(function (row) {
+      var nome = String(cell(row, C.nome) || '').trim();
+      if (!nome) return;
+      var reg = { nome: nome, reino: String(cell(row, C.reino) || '').trim(), classe: cell(row, C.classe), spec: cell(row, C.spec), ok: aprovado(cell(row, C.aprovado)) };
+      // mesma pessoa enviando de novo: vale a linha mais recente
+      porChar[nome.toLowerCase() + '|' + reinoSlug(reg.reino)] = reg;
+    });
+    var todos = Object.keys(porChar).map(function (k) { return porChar[k]; });
+    var aprovados = todos.filter(function (r) { return r.ok; });
+    pendentes = todos.length - aprovados.length;
+
+    var grupos = { t: [], h: [], d: [] };
+    aprovados.forEach(function (r) { grupos[roleDe(r.classe, r.spec)].push(r); });
+    Object.keys(grupos).forEach(function (k) { grupos[k].sort(function (a, b) { return a.nome.localeCompare(b.nome); }); });
+
+    document.getElementById('summary').innerHTML =
+      '<span><b>' + aprovados.length + '</b> confirmados</span>' +
+      '<span>🛡️ <b>' + grupos.t.length + '</b></span><span>💚 <b>' + grupos.h.length + '</b></span><span>⚔️ <b>' + grupos.d.length + '</b></span>' +
+      (pendentes ? '<span><b>' + pendentes + '</b> aguardando aprovação</span>' : '');
+
+    if (!aprovados.length) {
+      out.innerHTML = '<div class="wip"><b>Ninguém confirmado ainda.</b> Seja o primeiro a se inscrever!</div>';
+      return;
+    }
+    var NOMES = { t: '🛡️ Tanks', h: '💚 Healers', d: '⚔️ DPS' };
+    out.innerHTML = ['t', 'h', 'd'].map(function (k) {
+      if (!grupos[k].length) return '';
+      return '<div class="group"><h2>' + NOMES[k] + ' <span class="n">' + grupos[k].length + '</span></h2><div class="list">' +
+        grupos[k].map(function (r) {
+          var c = classePorNome(r.classe) || { nome: r.classe || '?', cor: '#ab9fc6' };
+          var rio = 'https://raider.io/characters/us/' + encodeURIComponent(reinoSlug(r.reino)) + '/' + encodeURIComponent(r.nome);
+          return '<a class="p" style="--cc:' + c.cor + '" href="' + rio + '" target="_blank" rel="noopener noreferrer" title="Ver ' + esc(r.nome) + ' no Raider.IO">' +
+            '<span class="av">' + esc(r.nome.charAt(0).toUpperCase()) + '</span>' +
+            '<span><span class="nm">' + esc(r.nome) + '</span><span class="cl">' + esc(r.spec) + ' ' + esc(c.nome) + '</span>' +
+            '<span class="rl">' + esc(r.reino) + '</span></span></a>';
+        }).join('') + '</div></div>';
+    }).join('');
+  }).catch(function () {
+    out.innerHTML = '<div class="wip"><b>Não deu pra carregar a lista agora.</b> Tenta recarregar a página daqui a pouco.</div>';
+  });
+})();
+</script>
+</body>
+</html>

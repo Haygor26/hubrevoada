@@ -604,6 +604,16 @@
     .top-nav a .ic { display: none; } }
 
 
+  /* chamada de inscrição no roster */
+  .signup-cta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; padding: 14px 16px;
+    border-radius: 16px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+    background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), color-mix(in srgb, var(--violet) 14%, var(--surface))); }
+  .signup-cta .sc-txt { flex: 1 1 260px; color: var(--muted); font-size: .92rem; }
+  .signup-cta .sc-txt b { color: var(--text); }
+  .signup-cta .sc-btn { font-weight: 800; font-size: .9rem; text-decoration: none; padding: 10px 14px; border-radius: 12px;
+    color: #1a0d05; background: var(--sun); white-space: nowrap; transition: transform .12s; }
+  .signup-cta .sc-btn:hover { transform: translateY(-1px); }
+  .signup-cta .sc-btn.ghost { background: transparent; color: var(--accent-soft); border: 1px solid var(--line); }
   /* em construção — seções vazias até o roster/raid da Eclipse ser preenchido */
   .wip-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px;
     border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
@@ -831,6 +841,12 @@
         <summary>⚔️ Top ilvl</summary>
         <ol id="topIlvlListMobile"></ol>
       </details>
+    </div>
+
+    <div class="signup-cta">
+      <span class="sc-txt"><b>Quer raidar o Worldcore?</b> Inscreve teu personagem pro core da Eclipse.</span>
+      <a class="sc-btn" href="inscricao/">📝 Quero participar</a>
+      <a class="sc-btn ghost" href="inscritos/">👥 Ver inscritos</a>
     </div>
 
     <div id="rosterWip" hidden><div class="wip-card"><span class="wip-ic" aria-hidden="true">🚧</span><span><b>Roster em construção</b><small>O core da Eclipse ainda está sendo montado. Top io, top ilvl e cards aparecem aqui assim que o roster for preenchido.</small></span></div></div>
