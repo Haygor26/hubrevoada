@@ -91,7 +91,7 @@
   .topbar .crest-logo { width: 30px; height: 30px; object-fit: contain;
     filter: drop-shadow(0 0 4px rgba(245,182,66,.55)); }
   /* eclipse: lua roxa na frente do sol dourado, coroa girando atrás */
-  .eclipse { --d: clamp(230px, 36vw, 360px); position: relative; width: var(--d); height: var(--d); margin: 0 auto 14px; }
+  .eclipse { --d: clamp(260px, 44vw, 430px); position: relative; width: var(--d); height: var(--d); margin: 0 auto 14px; }
   .eclipse .corona, .eclipse .sun, .eclipse .moon { position: absolute; border-radius: 50%; }
   .eclipse .corona { inset: -26%;
     background: repeating-conic-gradient(from 0deg, rgba(255,214,120,.55) 0deg 2deg, transparent 2deg 9deg, rgba(245,170,60,.35) 9deg 10deg, transparent 10deg 17deg);
@@ -100,13 +100,13 @@
     filter: blur(3px); animation: coronaSpin 90s linear infinite; }
   .eclipse .corona.b { inset: -18%; animation-duration: 140s; animation-direction: reverse; opacity: .7; filter: blur(6px); }
   .eclipse .sun { inset: 0;
-    background: radial-gradient(circle, #fff6d6 0 58%, #ffd36b 63%, #f5a623 68%, rgba(232,137,43,.55) 74%, rgba(232,137,43,0) 82%);
-    box-shadow: 0 0 60px 18px rgba(245,182,66,.45), 0 0 140px 50px rgba(232,137,43,.22);
+    background: radial-gradient(closest-side, #fff6d6 0 90%, #ffe7a0 95.5%, #ffc94d 100%);
+    box-shadow: 0 0 4px 1px rgba(255,236,170,.95), 0 0 22px 5px rgba(245,182,66,.6), 0 0 70px 22px rgba(245,170,60,.32), 0 0 150px 50px rgba(232,137,43,.18);
     animation: sunPulse 6s ease-in-out infinite; }
-  .eclipse .moon { inset: 6.5%;
+  .eclipse .moon { inset: 1.6%;
     background: radial-gradient(circle at 38% 34%, #3b1a70 0%, #24104a 45%, #160832 78%, #0f0624 100%);
-    box-shadow: inset -10px -12px 30px rgba(0,0,0,.55), inset 4px 6px 18px rgba(168,120,255,.25), 0 0 0 1px rgba(139,92,246,.35); }
-  .eclipse .hero-logo { position: absolute; left: 50%; top: 50%; width: 74%; height: auto; margin: 0;
+    box-shadow: inset -10px -12px 30px rgba(0,0,0,.55), inset 4px 6px 18px rgba(168,120,255,.25); }
+  .eclipse .hero-logo { position: absolute; left: 50%; top: 50%; width: 80%; height: auto; margin: 0;
     transform: translate(-50%, -50%);
     filter: drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 0 22px rgba(139,92,246,.6)); }
   @keyframes coronaSpin { to { transform: rotate(360deg); } }
