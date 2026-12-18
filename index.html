@@ -114,6 +114,8 @@
   @keyframes haFlash { 0% { opacity: 0; } 41% { opacity: .55; } 42% { opacity: .1; } 43% { opacity: .8; } 45% { opacity: 0; }
     78% { opacity: .4; } 79% { opacity: 0; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .hero-art, .hero-art .ha-glow, .hero-art .ha-flash { animation: none; } .hero-art .ha-glow { opacity: 0; } }
+  /* desktop: altura da arte acompanha a tela, pra o menu de seções caber na primeira dobra */
+  @media (min-width: 601px) { .hero-art { width: auto; max-width: 100%; height: clamp(300px, calc(100svh - 470px), 552px); } }
   @media (max-width: 600px) { .hero-art { width: 100%; aspect-ratio: 1 / 1; margin: -26px auto 0;
     -webkit-mask: radial-gradient(circle closest-side at 50% 50%, #000 86%, transparent 100%); mask: radial-gradient(circle closest-side at 50% 50%, #000 86%, transparent 100%); }
     .hero-art img { transform: scale(.94); } }
