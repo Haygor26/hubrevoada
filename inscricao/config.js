@@ -3,19 +3,22 @@
 // a caixa "Aprovado" marcada na planilha.
 var INSCRICAO = {
   // ID do Google Form: docs.google.com/forms/d/e/<FORM_ID>/viewform
-  FORM_ID: '',
-  // entry.<número> de cada pergunta do form (resposta curta)
-  ENTRY: { nome: '', reino: '', classe: '', spec: '' },
+  FORM_ID: '1FAIpQLSc9XRO-83OoJHRxJD9x1NxP3W0KpijJmnfCQfbV4fmPgHHO7Q',
+  // entry.<número> de cada pergunta: Nick (texto), Realm (múltipla escolha + Outro),
+  // Role (Tank/Healer/DPS), Classe/Spec (lista "Classe - Spec")
+  ENTRY: { nome: '1020675718', reino: '1286536161', role: '525604952', classeSpec: '269104052' },
+  // opções fixas da pergunta Realm (qualquer outro reino vai como "Outro")
+  REINOS_FORM: ['Azralon', 'Nemesis', 'Stormrage', 'Area-52'],
   // ID da planilha de respostas: docs.google.com/spreadsheets/d/<SHEET_ID>/edit
   SHEET_ID: '',
   // gid da aba de respostas (número depois de #gid= na URL da planilha)
   SHEET_GID: '0',
-  // colunas da aba (A = carimbo de data/hora): B nome, C reino, D classe, E spec, F aprovado
-  COL: { nome: 1, reino: 2, classe: 3, spec: 4, aprovado: 5 }
+  // colunas da aba (A = carimbo de data/hora): B Nick, C Realm, D Role, E Classe/Spec, F Aprovado
+  COL: { nome: 1, reino: 2, role: 3, classeSpec: 4, aprovado: 5 }
 };
 INSCRICAO.ready = function () {
   var e = INSCRICAO.ENTRY;
-  return !!(INSCRICAO.FORM_ID && e.nome && e.reino && e.classe && e.spec);
+  return !!(INSCRICAO.FORM_ID && e.nome && e.reino && e.role && e.classeSpec);
 };
 INSCRICAO.listReady = function () { return !!INSCRICAO.SHEET_ID; };
 
@@ -35,7 +38,12 @@ var CLASSES = [
   { key: 'lock',   nome: 'Warlock',      cor: '#8788EE', specs: [['Affliction','d'],['Demonology','d'],['Destruction','d']] },
   { key: 'warr',   nome: 'Warrior',      cor: '#C69B6D', specs: [['Arms','d'],['Fury','d'],['Protection','t']] }
 ];
-var REINOS = ['Azralon', 'Gallywix', 'Goldrinn', 'Nemesis', 'Tol Barad', 'Stormrage', 'Tichondrius', 'Area 52', 'Illidan', "Quel'Thalas", 'Ragnaros'];
+var ROLE_FORM = { t: 'Tank', h: 'Healer', d: 'DPS' };
+// "Mage - Frost" → { classe: 'Mage', spec: 'Frost' }
+function separaClasseSpec(v) {
+  var s = String(v || ''), i = s.indexOf(' - ');
+  return i < 0 ? { classe: s.trim(), spec: '' } : { classe: s.slice(0, i).trim(), spec: s.slice(i + 3).trim() };
+}
 function classePorNome(n) {
   n = String(n || '').trim().toLowerCase();
   for (var i = 0; i < CLASSES.length; i++) if (CLASSES[i].nome.toLowerCase() === n) return CLASSES[i];

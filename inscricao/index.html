@@ -25,8 +25,8 @@
       </div>
       <div class="field">
         <label for="reino">Reino</label>
-        <input id="reino" name="reino" list="reinos" value="Azralon" autocomplete="off" required>
-        <datalist id="reinos"></datalist>
+        <select id="reino" name="reino" required></select>
+        <input id="reinoOutro" name="reinoOutro" autocomplete="off" placeholder="Qual reino?" hidden style="margin-top:8px">
       </div>
     </div>
 
@@ -58,7 +58,12 @@
   var send = document.getElementById('send');
   var escolha = { classe: null, spec: null };
 
-  document.getElementById('reinos').innerHTML = REINOS.map(function (r) { return '<option value="' + r + '">'; }).join('');
+  var reinoSel = document.getElementById('reino'), reinoOutro = document.getElementById('reinoOutro');
+  reinoSel.innerHTML = INSCRICAO.REINOS_FORM.map(function (r) { return '<option>' + r + '</option>'; }).join('') + '<option value="__outro">Outro…</option>';
+  reinoSel.addEventListener('change', function () {
+    reinoOutro.hidden = reinoSel.value !== '__outro';
+    if (!reinoOutro.hidden) reinoOutro.focus();
+  });
   if (!INSCRICAO.ready()) { document.getElementById('cfgWip').hidden = false; send.disabled = true; }
 
   CLASSES.forEach(function (c) {
@@ -93,7 +98,8 @@
     ev.preventDefault();
     msg.textContent = '';
     var nome = document.getElementById('nome').value.trim();
-    var reino = document.getElementById('reino').value.trim();
+    var outro = reinoSel.value === '__outro';
+    var reino = outro ? reinoOutro.value.trim() : reinoSel.value;
     if (!nome) return (msg.textContent = 'Coloca o nome do personagem.');
     if (/[\s\d]/.test(nome)) return (msg.textContent = 'Nome de personagem não tem espaço nem número.');
     if (!reino) return (msg.textContent = 'Coloca o reino.');
@@ -104,9 +110,14 @@
     nome = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase();
     var body = new URLSearchParams();
     body.append('entry.' + INSCRICAO.ENTRY.nome, nome);
-    body.append('entry.' + INSCRICAO.ENTRY.reino, reino);
-    body.append('entry.' + INSCRICAO.ENTRY.classe, escolha.classe.nome);
-    body.append('entry.' + INSCRICAO.ENTRY.spec, escolha.spec);
+    if (outro) {
+      body.append('entry.' + INSCRICAO.ENTRY.reino, '__other_option__');
+      body.append('entry.' + INSCRICAO.ENTRY.reino + '.other_option_response', reino);
+    } else {
+      body.append('entry.' + INSCRICAO.ENTRY.reino, reino);
+    }
+    body.append('entry.' + INSCRICAO.ENTRY.role, ROLE_FORM[roleDe(escolha.classe.nome, escolha.spec)]);
+    body.append('entry.' + INSCRICAO.ENTRY.classeSpec, escolha.classe.nome + ' - ' + escolha.spec);
     send.disabled = true; send.textContent = 'Enviando…';
     // Google Forms não libera CORS: no-cors envia, mas não deixa ler a resposta
     fetch('https://docs.google.com/forms/d/e/' + INSCRICAO.FORM_ID + '/formResponse', { method: 'POST', mode: 'no-cors', body: body })

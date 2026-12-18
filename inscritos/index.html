@@ -51,7 +51,9 @@
     rows.forEach(function (row) {
       var nome = String(cell(row, C.nome) || '').trim();
       if (!nome) return;
-      var reg = { nome: nome, reino: String(cell(row, C.reino) || '').trim(), classe: cell(row, C.classe), spec: cell(row, C.spec), ok: aprovado(cell(row, C.aprovado)) };
+      var cs = separaClasseSpec(cell(row, C.classeSpec));
+      var reg = { nome: nome, reino: String(cell(row, C.reino) || '').trim(), classe: cs.classe, spec: cs.spec,
+        role: String(cell(row, C.role) || '').trim(), ok: aprovado(cell(row, C.aprovado)) };
       // mesma pessoa enviando de novo: vale a linha mais recente
       porChar[nome.toLowerCase() + '|' + reinoSlug(reg.reino)] = reg;
     });
@@ -60,7 +62,8 @@
     pendentes = todos.length - aprovados.length;
 
     var grupos = { t: [], h: [], d: [] };
-    aprovados.forEach(function (r) { grupos[roleDe(r.classe, r.spec)].push(r); });
+    var ROLE_KEY = { tank: 't', healer: 'h', dps: 'd' };
+    aprovados.forEach(function (r) { grupos[ROLE_KEY[r.role.toLowerCase()] || roleDe(r.classe, r.spec)].push(r); });
     Object.keys(grupos).forEach(function (k) { grupos[k].sort(function (a, b) { return a.nome.localeCompare(b.nome); }); });
 
     document.getElementById('summary').innerHTML =
