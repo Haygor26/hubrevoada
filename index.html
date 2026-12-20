@@ -799,9 +799,9 @@
       </div>
     </div>
 
-    <div class="raid-group">
+    <div class="raid-group raid-group-center">
       <div class="raid-group-head">The Gearhold</div>
-      <div class="kills-cols">
+      <div class="kills-cols kills-cols-2">
         <div class="kills-col n">
           <div class="kcol-head">Normal</div>
           <div class="kills" id="killsListNormalGH"></div>
@@ -809,10 +809,6 @@
         <div class="kills-col h">
           <div class="kcol-head">Heroico</div>
           <div class="kills" id="killsListHeroicGH"></div>
-        </div>
-        <div class="kills-col m">
-          <div class="kcol-head">Mítico <small>· só Noctinaxx</small></div>
-          <div class="kills" id="killsListMythicGH"></div>
         </div>
       </div>
     </div>
@@ -1237,9 +1233,6 @@
   var KILLS_H_GH = [
     ["Noctinaxx",0,false]
   ];
-  var KILLS_M_GH = [
-    ["Noctinaxx",0,false]
-  ];
   (function () {
     var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var renderKills = function (boxId, list) {
@@ -1270,7 +1263,6 @@
     renderKills('killsListHeroic', KILLS_H);
     renderKills('killsListNormalGH', KILLS_N_GH);
     renderKills('killsListHeroicGH', KILLS_H_GH);
-    renderKills('killsListMythicGH', KILLS_M_GH);
 
   })();
 
